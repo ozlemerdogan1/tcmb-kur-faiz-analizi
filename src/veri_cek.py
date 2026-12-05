@@ -18,8 +18,10 @@ def evds_veri_cek(seri, baslangic, bitis):
     return pd.DataFrame(cevap.json()["items"])
 
 if __name__ == "__main__":
-    df = evds_veri_cek("TP.DK.USD.S", "01-01-2024", "31-12-2024")
-    print(df.head())
-    df.to_csv("data/usdtry.csv", index=False)
+    kur = evds_veri_cek("TP.DK.USD.S", "01-01-2024", "31-12-2024")
+    faiz = evds_veri_cek("TP.APIFON4", "01-01-2024", "31-12-2024")
+    kur.to_csv("data/usdtry.csv", index=False)
+    faiz.to_csv("data/fonlama_faizi.csv", index=False)
+    print(faiz.head())
 
 
