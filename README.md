@@ -34,7 +34,7 @@ Bu projeyi, finansal veriyi API üzerinden çekmeyi, temizlemeyi ve temel bir ri
 
 - Hafta sonu ve tatil sonrası getiriler birden fazla günü kapsıyor. Bu, o günlerin getirisini olduğundan büyük gösterebilir.
 - Analiz yalnızca 2024 yılını kapsıyor, bu nedenle sonuçlar başka dönemlere genellenemez.
-- Kur hareketlerinin nedenleri (faiz kararları, rezerv politikası vb.) bu aşamada incelenmedi. Sonraki adım politika faizi verisini ekleyerek kurla ilişkisine bakmak.
+- Kur hareketlerinin nedenleri (rezerv politikası, dış şoklar vb.) bu analizde incelenmedi. Faiz ilişkisine notebooks/02_kur_faiz.ipynb dosyasında bakıldı. Sonraki adım: PPK karar metinlerini veya politika faizi serisini ekleyerek daha ayrıntılı bir analiz yapmak.
 
 ## Nasıl çalıştırılır?
 
@@ -52,4 +52,21 @@ Bu projeyi, finansal veriyi API üzerinden çekmeyi, temizlemeyi ve temel bir ri
    ```bash
    python src/veri_cek.py
    ```
-4. `notebooks/01_kesif.ipynb` dosyasını aç ve hücreleri çalıştır.
+4. `notebooks/01_kesif.ipynb` dosyasını aç ve hücreleri çalıştır.## Kur ve faiz analizi (notebooks/02_kur_faiz.ipynb)
+
+Soru: Fonlama faizi ile USD/TRY kuru birlikte mi hareket ediyor, faiz kararları kuru etkiliyor mu?
+
+Veri: TCMB EVDS, 2024. USD/TRY döviz satış kuru ve TCMB ağırlıklı ortalama fonlama maliyeti (günlük). Fonlama maliyeti politika faizinin kendisi değildir.
+
+Bulgular:
+- Seviyeler arasındaki korelasyon 0,73. Ocak-Mart döneminde 0,86, Nisan-Aralık döneminde -0,28. Bu ilişki yıl boyunca sabit değil.
+- Günlük kur getirisi ile günlük faiz değişimi arasındaki korelasyon 0,01, yani yok denecek kadar küçük. Bir gün gecikmeli bakınca da aynı (0,01).
+- Faiz yılın 81 gününde değişti. 21 günde 1 puandan büyük hareket etti. Bu günlerde ortalama kur getirisi %0,035, diğer günlerde %0,076. Fark rastlantı sınırları içinde.
+- 2024'teki 12 PPK gününde ortalama kur getirisi %0,006, diğer günlerde %0,076. PPK günü ve ertesi günde kurun yönü tutarlı değil.
+- 21 Mart 2024 sürpriz faiz artışından (%45 → %50) sonraki gün fonlama maliyeti 2,20 puan arttı.
+
+Sınırlamalar:
+- Korelasyon nedensellik değildir. Faiz, kur baskısına tepki olarak da artmış olabilir.
+- Sadece 12 PPK günü var, sonuçlar istatistiksel olarak zayıf.
+- Faiz serisi politika faizi değil, ortalama fonlama maliyeti. PPK kararının etkisi bir gün gecikmeli görünebiliyor.
+- Mayıs ve Haziran'daki sıçramaların nedeni veriyle doğrulanmadı.
