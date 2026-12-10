@@ -52,7 +52,10 @@ Bu projeyi, finansal veriyi API üzerinden çekmeyi, temizlemeyi ve temel bir ri
    ```bash
    python src/veri_cek.py
    ```
-4. `notebooks/01_kesif.ipynb` dosyasını aç ve hücreleri çalıştır.## Kur ve faiz analizi (notebooks/02_kur_faiz.ipynb)
+4. `notebooks/01_kesif.ipynb` dosyasını aç ve hücreleri çalıştır.
+
+
+## Kur ve faiz analizi (notebooks/02_kur_faiz.ipynb)
 
 Soru: Fonlama faizi ile USD/TRY kuru birlikte mi hareket ediyor, faiz kararları kuru etkiliyor mu?
 
