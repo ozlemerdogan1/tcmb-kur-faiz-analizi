@@ -34,7 +34,10 @@ Bu projeyi, finansal veriyi API üzerinden çekmeyi, temizlemeyi ve temel bir ri
 
 - Hafta sonu ve tatil sonrası getiriler birden fazla günü kapsıyor. Bu, o günlerin getirisini olduğundan büyük gösterebilir.
 - Analiz yalnızca 2024 yılını kapsıyor, bu nedenle sonuçlar başka dönemlere genellenemez.
-- Kur hareketlerinin nedenleri (rezerv politikası, dış şoklar vb.) bu analizde incelenmedi. Faiz ilişkisine notebooks/02_kur_faiz.ipynb dosyasında bakıldı. Sonraki adım: PPK karar metinlerini veya politika faizi serisini ekleyerek daha ayrıntılı bir analiz yapmak.
+- Kur hareketlerinin nedenleri (rezerv politikası, dış şoklar vb.) bu analizde incelenmedi. Faiz ilişkisine notebooks/02_kur_faiz.ipynb dosyasında bakıldı.  
+
+- Kur hareketlerinin nedenleri (rezerv politikası, dış şoklar vb.) bu analizde incelenmedi. Faiz ilişkisine notebooks/02_kur_faiz.ipynb, PPK metinlerine ise notebooks/03_ppk_metin.ipynb dosyasında bakıldı. Sonraki adım: metin puanlamasını bir dil modeli ile tekrarlı ve otomatik yapmak, tutarlılığını ölçmek.
+
 
 ## Nasıl çalıştırılır?
 
@@ -73,3 +76,18 @@ Sınırlamalar:
 - Sadece 12 PPK günü var, sonuçlar istatistiksel olarak zayıf.
 - Faiz serisi politika faizi değil, ortalama fonlama maliyeti. PPK kararının etkisi bir gün gecikmeli görünebiliyor.
 - Mayıs ve Haziran'daki sıçramaların nedeni veriyle doğrulanmadı.
+
+## PPK karar metinlerinin analizi (notebooks/03_ppk_metin.ipynb)
+
+2024'teki 12 PPK karar metni TCMB sitesinden indirildi (`src/ppk_metin_cek.py`). Her metne dilin sertliğini ölçen bir ton puanı verildi (-2 çok gevşek, +2 çok sert). Puan sadece metnin diline bakar, faiz kararı ayrı tutuldu. Ton puanı, toplantı günü ve ertesi gün USD/TRY getirisi ile ertesi günkü fonlama faizi değişimi ile karşılaştırıldı.
+
+**Bulgular**
+- Ton ile USD/TRY günlük getirisi arasında anlamlı bir ilişki görülmedi (korelasyon -0,27 ile 0,07 arası).
+- Ton ile ertesi gün fonlama faizi değişimi aynı yönde hareket etti (korelasyon 0,78). Mart hariç 0,65, sadece faizin sabit kaldığı 9 toplantıda 0,54 çıktı.
+- Kelime sayma yöntemi ile benim okumam arasındaki korelasyon 0,57. İki yöntem aynı yöne bakıyor ama aynı şeyi ölçmüyor.
+
+**Sınırlamalar**
+- Sadece 12 gözlem var. Sonuçlar bir ipucu olarak okunmalı, kanıt değil.
+- Ton puanları tek bir kişi (yapay zekâ destekli okuma) tarafından verildi. Başka bir okuyucu ±1 farklı puan verebilir.
+- Fonlama faizi politika faizi değildir. Mayıs ve Haziran'daki sıçramalar faiz sabitken oldu ve nedenleri doğrulanmadı.
+- Korelasyon nedensellik anlamına gelmez.
